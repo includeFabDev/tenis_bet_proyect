@@ -1,0 +1,27 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.app.api.routes import router as api_router
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title="Tennis Predictor API",
+        version="0.1.0",
+        description="Predictive analytics for ATP/WTA tennis matches.",
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    app.include_router(api_router)
+    return app
+
+
+app = create_app()
+
